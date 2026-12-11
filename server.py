@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local HTTP server for the BCG Building Design static site."""
+"""Local HTTP server for the T&Z Building Design static site."""
 import http.server
 import mimetypes
 import os
@@ -117,7 +117,7 @@ if __name__ == "__main__":
         raise RuntimeError("Could not bind a free port")
 
     with httpd:
-        print(f"Serving BCG Building Design at http://127.0.0.1:{port}", flush=True)
+        print(f"Serving T&Z Building Design at http://127.0.0.1:{port}", flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
