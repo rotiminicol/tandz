@@ -381,7 +381,7 @@ refreshTextSplitTriggers();
 
 // ========= NAV / Time
 document.addEventListener('DOMContentLoaded', function () {
-var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Nicosia', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Nicosia', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 
 function render() {
 var t = fmt.format(new Date());
