@@ -198,7 +198,7 @@
     }, 6000);
   </script>
 
-  <!-- [CSS] Home-page-only styles: testimonial slider, featured list hover, preloader, Safari fix, mobile overrides -->
+    <!-- [CSS] Home-page-only styles: testimonial slider, featured list hover, preloader, Safari fix, mobile overrides -->
   <style>
     .horiz_row-bg-animated {
       display: block
@@ -276,6 +276,64 @@
       display: flex
     }
 
+    /* ============ PRELOADER: cobalt backdrop + giant white logo cropped at the bottom ============ */
+    :root {
+      --loader-bg: var(--brand--brown, #123b8f);   /* cobalt */
+      --loader-fg: var(--brand--beige, #ffffff);   /* white  */
+      --loader-logo-width: 108vw;                  /* >100vw = bleeds off left/right */
+      --loader-logo-drop: 24%;                     /* how much is cropped off the bottom */
+    }
+
+    .preloader,
+    .preloader-bg {
+      background-color: var(--loader-bg);
+    }
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;           /* crops the logo at the screen edges */
+      z-index: 10000;
+    }
+
+    .preloader-bg {
+      z-index: 9999;
+    }
+
+    /* Logo anchored to the bottom-centre of the screen */
+    .preloader .preloader-brand-lockup {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      right: auto;
+      top: auto;
+      width: var(--loader-logo-width);
+      transform: translate(-50%, var(--loader-logo-drop));
+      display: block;
+    }
+
+    .preloader .preloader-brand-lockup .preloader-logo {
+      position: relative;
+      top: 0;
+      width: 100%;
+      color: var(--loader-fg);
+    }
+
+    /* Turn the logo PNG pure white whatever colour the file is (needs transparency) */
+    .preloader .preloader-logo svg {
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    .preloader .preloader-brand-text {
+      display: none;
+    }
+
+    /* Nav stays visible on top of the loader, like the reference */
+    .navbar {
+      z-index: 10001;
+    }
+
     /* SAFARI / clip-path on .words-thumbnail/.words-big-img can repaint stale on iOS scroll (a known
        Safari clip-path bug): both sat at overflow:visible with nothing else constraining the image,
        so a failed clip-path repaint let it spill out unclipped. overflow:hidden is a hard fallback
@@ -303,7 +361,22 @@
         opacity: 1 !important;
       }
     }
+
+    /* MOBILE / loader logo bigger so it still feels huge on a phone */
+    @media screen and (max-width: 767px) {
+      :root {
+        --loader-logo-width: 150vw;
+        --loader-logo-drop: 18%;
+      }
+    }
   </style>
+<style>
+/* Brand palette override: deep cobalt + white */
+:root {
+  --brand--brown: #123b8f;
+  --brand--beige: #ffffff;
+}
+</style>
 </head>
 
 
@@ -698,13 +771,12 @@
     <div class="preloader">
       <div class="preloader-brand-lockup">
         <div class="preloader-logo w-embed">
-          <svg width="100%" viewBox="0 0 55 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- [IMAGE] Logo shown in the preloader (same /assets/logo.png) -->
-            <image class="preloader-letter preloader-letter-first" href="/assets/logo.png" x="0" y="0" width="55"
-              height="18" preserveAspectRatio="xMinYMid meet" />
+          <svg width="100%" viewBox="0 0 1672 941" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- [IMAGE] Logo shown in the preloader (logofull.png) -->
+            <image class="preloader-letter preloader-letter-first" href="/assets/logofull.png" x="0" y="0" width="1672"
+              height="941" preserveAspectRatio="xMidYMid meet" />
           </svg>
         </div>
-        <div class="preloader-brand-text">tzbuildingcy</div>
       </div>
     </div>
     <!-- Dark backdrop that fades out as the preloader logo animates -->
@@ -937,7 +1009,6 @@
                         preserveAspectRatio="xMinYMid meet" />
                     </svg>
                   </div>
-                  <div class="large-logo-brand-text">tzbuildingcy</div>
                 </div>
 
               </div>
@@ -1543,13 +1614,12 @@
                   <!-- 3.7d Big footer logo (letters animate in on scroll via .footer-letter) -->
                   <div id="w-node-a1d2eda9-629d-e00b-cd7c-da86bf775112-966a37a0" class="footer-logo">
                     <div class="icon-embeds w-embed">
-                      <svg width="100%" viewBox="0 0 779 294" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- [IMAGE] Footer logo (/assets/logo.png) -->
-                        <image class="footer-letter" href="/assets/logo.png" x="0" y="0" width="779" height="294"
-                          preserveAspectRatio="xMinYMid meet" />
+                      <svg width="100%" viewBox="0 0 1672 941" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- [IMAGE] Footer logo (/assets/logofull.png) -->
+                        <image class="footer-letter" href="/assets/logofull.png" x="0" y="0" width="1672" height="941"
+                          preserveAspectRatio="xMidYMid meet" />
                       </svg>
                     </div>
-                    <div class="footer-logo-brand-text">tzbuildingcy</div>
                   </div>
 
                   <!-- 3.7e Bottom bar: site links, address, copyright, credit -->
