@@ -186,3 +186,57 @@
     padding-left: 1rem;
   }
 }
+
+
+/* Subtle footer spacing refinement: retain the existing design and reduce only excess gaps. */
+.section_footer .footer-wrapper > .section_spacer {
+  height: 4.5rem !important;
+  min-height: 4.5rem !important;
+}
+
+.section_footer .footer-bottom-content,
+.section_footer .footer-bottom-group {
+  row-gap: 1.5rem !important;
+}
+
+@media (min-width: 761px) {
+  .section_footer .footer-bottom-end {
+    flex-wrap: nowrap !important;
+    column-gap: 0.1rem !important;
+  }
+
+  .section_footer .footer-bottom-end > p {
+    flex: 0 0 auto;
+    font-size: 0.75rem !important;
+    line-height: 1.2;
+    white-space: nowrap !important;
+  }
+
+  .section_footer .footer-bottom-legal-links {
+    flex: 0 0 auto;
+    width: max-content;
+    flex-wrap: nowrap !important;
+    column-gap: 0.1rem !important;
+  }
+
+  .section_footer .footer-bottom-legal-links .text-size-tiny {
+    font-size: 0.72rem !important;
+    line-height: 1.2;
+    white-space: nowrap !important;
+  }
+}
+
+
+@media (min-width: 761px) {
+  .section_footer .footer-bottom-end {
+    align-items: baseline !important;
+  }
+
+  .section_footer .footer-bottom-legal-links {
+    align-items: baseline !important;
+  }
+
+  .section_footer .footer-bottom-legal-links .footer-links {
+    line-height: 1.2 !important;
+  }
+}
