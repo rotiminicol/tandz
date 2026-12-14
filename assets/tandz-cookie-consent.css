@@ -305,3 +305,19 @@
 
 /* Deter casual media saving without disabling links, gallery clicks or lightboxes. */
 img, video { -webkit-user-drag: none; }
+
+/* Give the white home hero tagline reliable contrast over bright construction photos. */
+.hero-home-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(5, 20, 43, 0.82) 0%,
+    rgba(5, 20, 43, 0.58) 23%,
+    rgba(5, 20, 43, 0.16) 48%,
+    rgba(5, 20, 43, 0) 68%
+  );
+}
