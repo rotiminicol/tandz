@@ -127,19 +127,9 @@
 </script>
 
   <!-- ---------- Third-party: reCAPTCHA (used by forms on other pages) ---------- -->
-  <script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
 
-  <!-- ---------- Third-party: Google Tag Manager (ID GTM-PVCJWXXT) ---------- -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-PVCJWXXT');</script>
 
-  <!-- ---------- Lenis (smooth scroll) stylesheet + custom rules ---------- -->
+  <!-- Google Analytics is loaded only after analytics consent. --><!-- ---------- Lenis (smooth scroll) stylesheet + custom rules ---------- -->
   <link rel="stylesheet" href="/assets/unpkg.com/lenis1.1.18/dist/lenis.css">
   <!-- [CSS] Lenis required rules + navbar locked until entrance animation finishes -->
   <style>
@@ -387,7 +377,7 @@
   --neutral--neutral-darkest: #1F2937;
 }
 </style>
-</head>
+<link rel="stylesheet" href="/assets/tandz-cookie-consent.css"></head>
 
 
 <!-- ###################################################################
@@ -1645,7 +1635,7 @@
                         </a>
                         <a data-link="" href="/contact" class="footer-links w-inline-block">
                           <p class="text-size-regular">Contact</p>
-                        </a>
+                        </a><a data-link="" href="/terms-and-conditions/" class="footer-links w-inline-block"><p class="text-size-regular">Terms &amp; Conditions</p></a><a data-link="" href="/privacy-policy/" class="footer-links w-inline-block"><p class="text-size-regular">Privacy Policy</p></a><a data-link="" href="/privacy-policy/#cookie-settings" data-cookie-settings="" class="footer-links w-inline-block"><p class="text-size-regular">Cookie settings</p></a>
                       </div>
                       <p class="text-size-regular">Pinelopis Delta 12, 1st Floor, Flat 104, Nicosia 1076, Cyprus</p>
                     </div>
@@ -1686,12 +1676,7 @@
   <script src="/assets/cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script>
   <script src="/assets/cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script>
   <script type="text/javascript">gsap.registerPlugin(ScrollTrigger, SplitText);</script>
-
-  <!-- Google Tag Manager (noscript fallback) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVCJWXXT" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-
-  <!-- Lenis (smooth scroll) + Barba (page transitions). data-persistent = not re-run on page change -->
+<!-- Lenis (smooth scroll) + Barba (page transitions). data-persistent = not re-run on page change -->
   <script src="/assets/unpkg.com/lenis1.0.45/dist/lenis.min.js" data-persistent></script>
   <script src="/assets/unpkg.com/barba/core2.10.3/dist/barba.umd.js" data-persistent></script>
   <!-- [!! NOTE] CSS loads Lenis 1.1.18 but the JS is 1.0.45 (version mismatch) -->
@@ -2906,6 +2891,6 @@
     }, 1500);
   </script>
 
-</body>
+<script src="/assets/tandz-cookie-consent.js" defer></script></body>
 
 </html>
