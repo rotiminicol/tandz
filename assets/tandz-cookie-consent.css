@@ -240,3 +240,68 @@
     line-height: 1.2 !important;
   }
 }
+
+
+/* Home hero headline: balanced, intentional wrapping at every viewport size. */
+.home-hero-heading > h2.heading-style-h3 {
+  width: min(100%, 13.5ch);
+  margin-inline: auto;
+  font-size: clamp(2.65rem, 5.2vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .home-hero-heading > h2.heading-style-h3 {
+    width: min(100%, 11.5ch);
+    font-size: clamp(2.45rem, 10.5vw, 4.3rem);
+    line-height: 1.02;
+  }
+}
+
+/* Contact page refresh: restrained navy, white and silver with responsive hierarchy. */
+.tz-contact-page {
+  padding: clamp(7rem, 13vw, 12rem) max(1.25rem, calc((100vw - 82rem) / 2)) clamp(4rem, 8vw, 7rem);
+  color: #172033;
+  background: #f4f6f9;
+}
+.tz-contact-shell { width: 100%; max-width: 82rem; margin: 0 auto; }
+.tz-contact-heading { max-width: 54rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.tz-contact-eyebrow, .tz-contact-label {
+  margin: 0 0 1rem; color: #073b8c; font-size: .78rem; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+.tz-contact-eyebrow span { padding: 0 .35rem; color: #98a2b3; }
+.tz-contact-heading h1 {
+  max-width: 12ch; margin: 0 0 1.25rem; color: #073b8c;
+  font-size: clamp(3rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.tz-contact-lede { max-width: 39rem; margin: 0; color: #596579; font-size: clamp(1rem, 1.45vw, 1.25rem); line-height: 1.65; }
+.tz-contact-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1.25rem; }
+.tz-contact-card { padding: clamp(1.5rem, 3vw, 2.75rem); background: #fff; border: 1px solid #e0e5ec; }
+.tz-contact-primary { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 23rem; color: #fff; background: #073b8c; border-color: #073b8c; }
+.tz-contact-primary .tz-contact-label { color: #c9d8f0; }
+.tz-contact-primary h2 { max-width: 10ch; margin: 0 0 1rem; font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.03; letter-spacing: -.035em; }
+.tz-contact-primary > p:not(.tz-contact-label) { max-width: 29rem; margin: 0 0 2rem; color: #e3eaf5; line-height: 1.7; }
+.tz-contact-primary .button-link { color: #fff; }
+.tz-contact-cta-text { display: inline-flex; align-items: center; gap: 1.25rem; font-weight: 650; }
+.tz-contact-details { display: flex; flex-direction: column; justify-content: center; }
+.tz-contact-method, .tz-contact-address { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 0; border-bottom: 1px solid #e6eaf0; }
+.tz-contact-method > span, .tz-contact-address > span { color: #707b8d; font-size: .85rem; }
+.tz-contact-method strong, .tz-contact-address strong { color: #172033; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; overflow-wrap: anywhere; }
+.tz-contact-method:hover strong, .tz-contact-socials a:hover { color: #073b8c; }
+.tz-contact-socials { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-top: 1.5rem; }
+.tz-contact-socials a { color: #334155; font-size: .92rem; font-weight: 600; }
+.tz-contact-socials a span { color: #073b8c; }
+@media (max-width: 760px) {
+  .tz-contact-page { padding: 7rem 1rem 3.5rem; }
+  .tz-contact-heading { margin-bottom: 2rem; }
+  .tz-contact-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .tz-contact-primary { min-height: auto; }
+  .tz-contact-break { display: none; }
+}
+
+/* Deter casual media saving without disabling links, gallery clicks or lightboxes. */
+img, video { -webkit-user-drag: none; }

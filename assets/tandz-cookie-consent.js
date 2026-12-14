@@ -7,6 +7,14 @@
   var bannerId = 'tz-cookie-consent';
   var gtmLoaded = false;
 
+  // Casual-save friction only: keep normal clicks and gallery/lightbox handlers intact.
+  document.addEventListener('contextmenu', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+  document.addEventListener('dragstart', function (event) {
+    if (event.target.closest('img, video')) event.preventDefault();
+  }, true);
+
   function readConsent() {
     try {
       var value = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || 'null');
