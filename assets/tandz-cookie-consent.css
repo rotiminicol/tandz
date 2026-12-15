@@ -321,3 +321,53 @@ img, video { -webkit-user-drag: none; }
     rgba(5, 20, 43, 0) 68%
   );
 }
+
+
+/* Mobile finishing pass: clearer brand mark, contained video, and readable footer. */
+@media (max-width: 767px) {
+  :root {
+    --loader-logo-width: 100vw;
+    --loader-logo-drop: 0%;
+  }
+
+  .nav-logo,
+  .nav-logo-el {
+    width: clamp(60px, 18vw, 72px) !important;
+    height: clamp(20px, 6vw, 24px) !important;
+  }
+
+  .bg-video video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  .section_footer .footer-wrapper > .section_spacer {
+    height: 3.25rem !important;
+    min-height: 3.25rem !important;
+  }
+
+  .section_footer .footer-container {
+    row-gap: 3.5rem !important;
+  }
+
+  .section_footer .site-grid.is-footer {
+    row-gap: 2.5rem !important;
+  }
+
+  .section_footer .footer-bottom-end {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .section_footer .footer-bottom-legal-links {
+    display: flex !important;
+    width: auto !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    column-gap: 1rem !important;
+    row-gap: 0.5rem !important;
+  }
+}
