@@ -199,7 +199,7 @@
   row-gap: 1.5rem !important;
 }
 
-@media (min-width: 761px) {
+@media (min-width: 1050px) {
   .section_footer .footer-bottom-end {
     flex-wrap: nowrap !important;
     column-gap: 0.1rem !important;
@@ -227,7 +227,7 @@
 }
 
 
-@media (min-width: 761px) {
+@media (min-width: 1050px) {
   .section_footer .footer-bottom-end {
     align-items: baseline !important;
   }
@@ -238,6 +238,34 @@
 
   .section_footer .footer-bottom-legal-links .footer-links {
     line-height: 1.2 !important;
+  }
+}
+
+/* Keep the footer's legal row inside tablet and narrow-desktop viewports. */
+@media (min-width: 761px) and (max-width: 1049px) {
+  .section_footer .footer-bottom-end {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    column-gap: 0.75rem !important;
+    row-gap: 0.5rem !important;
+  }
+
+  .section_footer .footer-bottom-end > p {
+    flex: 0 1 auto !important;
+    white-space: normal !important;
+  }
+
+  .section_footer .footer-bottom-legal-links {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: 100%;
+    flex-wrap: wrap !important;
+    column-gap: 0.65rem !important;
+    row-gap: 0.35rem !important;
+  }
+
+  .section_footer .footer-bottom-legal-links .text-size-tiny {
+    white-space: normal !important;
   }
 }
 

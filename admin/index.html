@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073B8C">
+  <title>T&Z Site Manager — CMS Prototype</title>
+  <link rel="stylesheet" href="./cms.css?v=editor-steps-20261217b">
+  <script src="./cms.js?v=editor-steps-20261217b" defer></script>
+</head>
+<body>
+  <section id="login-view" class="login-shell">
+    <div class="login-story">
+      <a class="brand-lockup" href="/" aria-label="T&Z home"><span class="brand-mark">T<span>&</span>Z</span><span class="brand-name">CONTRACTING<br>& CONSTRUCTION</span></a>
+      <div class="login-story-copy">
+        <p class="eyebrow">SITE CONTENT WORKSPACE</p>
+        <h1>One place to keep<br>your site in shape.</h1>
+        <p>Review every page, refine the copy, and preview updated imagery in the T&Z site manager.</p>
+      </div>
+      <div class="login-story-foot"><span>01 — CONTENT</span><span>02 — MEDIA</span><span>03 — PREVIEW</span></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand"><span class="brand-mark">T<span>&</span>Z</span><span class="brand-name">SITE MANAGER</span></div>
+        <p class="eyebrow">ADMIN ACCESS</p>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to explore the content editor prototype.</p>
+        <form id="login-form">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" type="email" autocomplete="username" placeholder="name@company.com" required>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="button button-primary login-submit" type="submit">Enter preview workspace <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="prototype-note"><strong>Prototype notice</strong><br>This screen is a visual demo only. Any valid-looking email and non-empty password open the preview; there is no real login or account security yet.</p>
+        <div class="demo-credentials"><div><strong>Demo login</strong><span><b>Email</b> admin@tandz.preview</span><span><b>Password</b> TandzPreview2026!</span></div><button id="fill-demo-credentials" class="button button-outline" type="button">Auto-fill</button></div>
+        <a class="back-link" href="/">← Back to the public website</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cms-app" class="cms-app" hidden>
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/" aria-label="T&Z public site"><span class="brand-mark">T<span>&</span>Z</span><span class="sidebar-brand-copy"><strong>SITE MANAGER</strong><small>CONTENT STUDIO</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <button class="nav-item is-active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="pages"><span class="nav-icon">▤</span>Pages <span class="nav-count">27</span></button>
+        <button class="nav-item" data-view="media"><span class="nav-icon">▧</span>Media library</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">SITE PAGES</div>
+      <div id="sidebar-pages" class="sidebar-pages"></div>
+      <div class="sidebar-bottom">
+        <div class="admin-avatar">TN</div><div class="admin-id"><strong>Site administrator</strong><small>Preview workspace</small></div>
+        <button id="sign-out" class="icon-button" title="Return to login" aria-label="Return to login">↗</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>T&Z SITE MANAGER</span><span class="crumb-sep">/</span><strong id="topbar-label">Overview</strong></div>
+        <div class="topbar-actions"><span class="mode-pill"><i></i> PREVIEW MODE</span><a class="site-link" href="/" target="_blank" rel="noopener">View live site <span aria-hidden="true">↗</span></a></div>
+      </header>
+      <div class="prototype-warning"><span class="warning-icon">i</span><span><strong>Frontend-only prototype.</strong> Changes and uploads are temporary in this browser tab. Login, permanent storage and publishing need a backend.</span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section id="overview-view" class="content-view overview-view">
+        <div class="page-intro"><div><p class="eyebrow">T&Z CONTRACTING & CONSTRUCTION</p><h1>Good afternoon.</h1><p class="muted">Your website content, gathered in one clear workspace.</p></div><a href="/" target="_blank" class="button button-outline">Open public site <span aria-hidden="true">↗</span></a></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">SITE PAGES</span><strong>27</strong><span class="stat-foot">8 main pages · 19 project pages</span></article>
+          <article class="stat-card"><span class="stat-label">MEDIA TYPES</span><strong>Images <span>+</span> video</strong><span class="stat-foot">Replace or remove media in preview</span></article>
+          <article class="stat-card"><span class="stat-label">PUBLISHING</span><strong class="stat-pending">Not connected</strong><span class="stat-foot">Backend setup can come later</span></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">CONTENT</p><h2>Continue editing</h2></div><button class="text-button" data-view="pages">Browse all pages <span aria-hidden="true">→</span></button></div>
+        <div id="recent-pages" class="recent-grid"></div>
+        <div class="overview-info"><div class="info-icon">✦</div><div><strong>How to make a preview change</strong><p>1. Open a page. 2. Choose Edit text or Select media. 3. Click the text or image in the preview. 4. Save draft to keep your changes in this tab. Changes are not published.</p></div><span class="info-badge">PREVIEW ONLY</span></div>
+      </section>
+
+      <section id="pages-view" class="content-view" hidden>
+        <div class="page-intro"><div><p class="eyebrow">CONTENT INVENTORY</p><h1>Pages</h1><p class="muted">Browse all 27 pages and open any one in the preview editor.</p></div></div>
+        <div class="filter-row"><label class="search-box"><span>⌕</span><input id="page-search" type="search" placeholder="Search pages…" aria-label="Search pages"></label><div class="filter-buttons"><button class="filter-chip is-active" data-filter="all">All pages <span>27</span></button><button class="filter-chip" data-filter="main">Main pages</button><button class="filter-chip" data-filter="project">Project details</button></div></div>
+        <div id="all-pages" class="page-grid"></div>
+      </section>
+
+      <section id="media-view" class="content-view" hidden>
+        <div class="page-intro"><div><p class="eyebrow">VISUAL CONTENT</p><h1>Media library</h1><p class="muted">Review a page’s current visuals or preview an image or video upload.</p></div><button id="library-upload" class="button button-primary">＋ Upload media</button></div>
+        <div class="media-note"><span>i</span><p><strong>Preview behavior:</strong> uploads are read directly from your device and previewed in this tab. Nothing is sent to a server or permanently stored.</p></div>
+        <div class="media-toolbar"><div><strong id="media-count">Site media</strong><span id="media-subtitle">Choose a page to inspect its images and videos.</span></div><select id="media-page-select" aria-label="Choose page"></select></div>
+        <div id="media-grid" class="media-grid"></div>
+      </section>
+
+      <section id="editor-view" class="content-view editor-view" hidden>
+        <div class="editor-heading"><div><button id="back-to-pages" class="back-link">← All pages</button><p class="eyebrow">PAGE EDITOR</p><h1 id="editor-title">Home</h1><p id="editor-path" class="muted">/</p></div><div class="editor-actions"><button id="save-draft" class="button button-outline">Save draft <span aria-hidden="true">⌘S</span></button><button id="publish-button" class="button button-disabled" disabled title="Connect a backend to enable publishing">Publish <span aria-hidden="true">↗</span></button></div></div>
+        <div class="editor-shell">
+          <aside class="editor-tools">
+            <div class="tools-top"><span class="tools-label">EDIT TOOLS</span><span class="draft-state"><i></i><span id="draft-state-text">Preview only</span></span></div>
+            <div class="tool-section"><h3>1 · Change text</h3><p>Turn this on, click the exact heading or paragraph in the preview, type your change, then choose Save draft.</p><button id="edit-text-toggle" class="tool-button"><span class="tool-button-icon">T</span><span><strong>Edit text</strong><small>Click a heading or paragraph</small></span><span class="toggle"></span></button></div>
+            <div class="tool-section"><h3>2 · Change images or video</h3><p>Turn on Select media, click a picture in the preview or the list below, then Replace selected or Delete. Add image or video inserts a new item.</p><button id="select-media-toggle" class="tool-button"><span class="tool-button-icon">▧</span><span><strong>Select media</strong><small id="selection-hint">Click an image or video</small></span><span class="toggle"></span></button><div class="media-actions"><button id="replace-media" class="button button-outline" disabled>Replace selected</button><button id="delete-media" class="button button-quiet" disabled>Delete</button></div><button id="add-media" class="button button-upload">＋ Add image or video</button></div>
+            <div class="tool-section current-media-section"><div class="section-subhead"><h3>On this page</h3><span id="current-media-count" class="small-count">0</span></div><div id="current-media-list" class="current-media-list"><p class="empty-small">Select a page to view its media.</p></div></div>
+            <div class="tools-footnote"><span>i</span><span>All edits are temporary. Connect storage and publishing later to make them permanent.</span></div>
+          </aside>
+          <div class="preview-panel"><div class="preview-toolbar"><span class="preview-title"><i></i> PAGE PREVIEW</span><span id="preview-locale" class="locale-pill">ENGLISH</span><button id="reload-preview" class="icon-button" title="Reload preview" aria-label="Reload preview">↻</button></div><iframe id="site-preview" title="Editable preview of selected website page"></iframe><div class="preview-caption">Changes here are a browser-only demonstration and are not published.</div></div>
+        </div>
+      </section>
+
+      <input id="media-file-input" type="file" accept="image/*,video/*" hidden>
+      <input id="library-file-input" type="file" accept="image/*,video/*" multiple hidden>
+    </main>
+  </section>
+</body>
+</html>

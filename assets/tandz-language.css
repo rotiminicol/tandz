@@ -1,0 +1,113 @@
+/* Compact, accessible language menu shared by desktop and mobile navigation. */
+.tandz-language {
+  display: inline-flex;
+  position: relative;
+  z-index: 10020;
+  align-items: center;
+  margin: 0 0 0 1rem;
+  font-family: inherit;
+}
+.tandz-language-trigger {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: .48rem;
+  padding: .35rem .62rem .35rem .45rem;
+  border: 1px solid rgba(7, 59, 140, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .96);
+  color: #073B8C;
+  box-shadow: 0 4px 14px rgba(7, 38, 88, .09);
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.tandz-language-trigger:hover {
+  border-color: rgba(7, 59, 140, .45);
+  box-shadow: 0 7px 20px rgba(7, 38, 88, .14);
+  transform: translateY(-1px);
+}
+.tandz-language-trigger:focus-visible,
+.tandz-language-option:focus-visible {
+  outline: 2px solid #073B8C;
+  outline-offset: 3px;
+}
+.tandz-language-flag {
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(7, 59, 140, .16);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.tandz-language-current { min-width: 1.15rem; text-align: center; letter-spacing: .035em; }
+.tandz-language-chevron { width: 11px; height: 11px; opacity: .72; transition: transform .18s ease; }
+.tandz-language-trigger[aria-expanded="true"] .tandz-language-chevron { transform: rotate(180deg); }
+.tandz-language-menu {
+  position: absolute;
+  top: calc(100% + .55rem);
+  right: 0;
+  z-index: 10030;
+  width: 204px;
+  padding: .35rem;
+  border: 1px solid rgba(7, 59, 140, .12);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(12, 32, 67, .18), 0 2px 8px rgba(12, 32, 67, .08);
+  color: #073B8C;
+  transform-origin: top right;
+  animation: tandz-language-in .16s ease-out both;
+}
+.tandz-language-menu[hidden] { display: none !important; }
+.tandz-language-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .72rem;
+  padding: .65rem .7rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.tandz-language-option:hover,
+.tandz-language-option[aria-checked="true"] { background: #f0f4fa; }
+.tandz-language-option .tandz-language-flag { width: 25px; height: 17px; }
+.tandz-language-option-copy { display: flex; flex: 1; flex-direction: column; gap: .12rem; }
+.tandz-language-option-copy strong { font-size: .78rem; font-weight: 700; letter-spacing: .035em; }
+.tandz-language-option-copy span { color: #6a7890; font-size: .7rem; }
+.tandz-language-check { width: 1rem; color: #073B8C; font-size: .85rem; font-weight: 700; text-align: center; }
+.tandz-language-mobile { margin: 1.25rem 0 0; }
+@keyframes tandz-language-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 767px) {
+  .tandz-language { margin-left: .5rem; }
+  .tandz-language-desktop { display: none !important; }
+  .tandz-language-mobile { margin: 1.25rem 0 0; }
+  .tandz-language-mobile .tandz-language-menu { right: auto; left: 0; transform-origin: top left; }
+}
+@media (min-width: 768px) { .tandz-language-mobile { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .tandz-language-trigger, .tandz-language-chevron { transition: none; }
+  .tandz-language-menu { animation: none; }
+}
+
+/* FAQ sits just above the Contact footer and keeps the existing brand palette. */
+.tandz-faq { padding:clamp(3rem,7vw,7rem) max(5vw,1.25rem); background:#f5f5f3; color:#073B8C; }
+.tandz-faq-inner { width:min(100%, 1050px); margin:0 auto; }
+.tandz-faq h2 { margin:0 0 .5rem; font-size:clamp(2rem,4vw,3.5rem); line-height:1.05; }
+.tandz-faq-intro { margin:0 0 2rem; }
+.tandz-faq details { border-top:1px solid rgba(7,59,140,.24); padding:1rem 0; }
+.tandz-faq details:last-child { border-bottom:1px solid rgba(7,59,140,.24); }
+.tandz-faq summary { cursor:pointer; font-weight:600; }
+.tandz-faq details p { max-width:70ch; margin:.75rem 0 0; }

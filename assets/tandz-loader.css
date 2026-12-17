@@ -1,0 +1,69 @@
+/* Home preloader refinement: retain the existing logo reveal and exit motion. */
+.preloader,
+.preloader-bg {
+  background: #073B8C;
+}
+.preloader {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 10000;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 43%, #104e9b 0%, #073B8C 54%, #052d69 100%);
+}
+.preloader::before,
+.preloader::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.preloader::before {
+  width: min(78vw, 680px);
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 36px rgba(255,255,255,.018), 0 0 90px rgba(255,255,255,.045);
+}
+.preloader::after {
+  width: min(61vw, 520px);
+  aspect-ratio: 1;
+  border-color: rgba(255,255,255,.055);
+}
+.preloader .preloader-brand-lockup {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  right: auto;
+  bottom: auto;
+  width: min(72vw, 580px);
+  display: block;
+  transform: translate(-50%, -50%);
+}
+.preloader .preloader-brand-lockup .preloader-logo {
+  position: relative;
+  top: 0;
+  width: 100%;
+  color: #fff;
+}
+.preloader .preloader-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.preloader-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(ellipse at 50% 43%, rgba(16,78,155,.35), rgba(5,45,105,.3));
+  pointer-events: none;
+}
+.navbar { z-index: 10001; }
+@media (max-width: 600px) {
+  .preloader .preloader-brand-lockup { width: min(76vw, 380px); }
+  .preloader::before { width: min(86vw, 430px); }
+  .preloader::after { width: min(68vw, 340px); }
+}
